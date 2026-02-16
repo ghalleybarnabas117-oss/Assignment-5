@@ -8,7 +8,22 @@
 
 def most_frequent(numbers):
     # Your code here
-    pass
+    frequency = {}
+    max_count = 0
+    max_num = None
+    
+    for num in numbers:
+        frequency[num] = frequency.get(num, 0) + 1
+        if frequency[num] > max_count:
+            max_count = frequency[num]
+            max_num = num
+            
+    return max_num
+
+# Test Cases for Problem 1
+print(most_frequent([1, 3, 2, 3, 4, 1, 3])) # Output: 3
+print(most_frequent([4, 4,  4, 4])) # Output: 4
+print(most_frequent([1, 2, 3, 2, 1])) # Output: 1 or 2 
 
 """
 Time and Space Analysis for problem 1:
@@ -30,7 +45,19 @@ Time and Space Analysis for problem 1:
 
 def remove_duplicates(nums):
     # Your code here
-    pass
+    seen = set()
+    result = []
+    
+    for num in nums:
+        if num not in seen:
+            seen.add(num)
+            result.append(num)
+            
+    return result 
+    
+# Test cases for Problem 2:
+print(remove_duplicates([4, 5, 4, 6, 5, 7])) # Output: [4, 5, 6, 7]
+print(remove_duplicates([1, 2, 2, 3, 1])) # Output: [1, 2, 3]
 
 """
 Time and Space Analysis for problem 2:
@@ -53,8 +80,21 @@ Time and Space Analysis for problem 2:
 
 def find_pairs(nums, target):
     # Your code here
-    pass
+    seen = set()
+    pairs = set()
+    
+    for num in nums:
+        complement = target - num
+        if complement in seen:
+            pairs.add(tuple(sorted((num, complement))))
+        seen.add(num)
+            
+    return list(pairs)
+        
 
+# Test Cases for Problems 3
+print(find_pairs([1, 2, 3, 4], 5)) # Output: [(1, 4), (2, 3)]
+print(find_pairs([0, 0, 1, 2], 2)) # Output: [(0,2)]
 """
 Time and Space Analysis for problem 3:
 - Best-case:
@@ -76,8 +116,28 @@ Time and Space Analysis for problem 3:
 
 def add_n_items(n):
     # Your code here
-    pass
-
+    capacity = 4
+    lst =[None] * capacity
+    size = 0
+    
+    for i in range(n):
+        if size >= capacity:
+            print(f"Resizing from {capacity} to {capacity * 2} - performance_lab.py:125")
+            new_lst = [None] * (capacity * 2)
+            
+            for j in range(size):
+                new_lst[j] = lst[j]
+                
+            lst = new_lst
+            capacity *= 2
+            
+        lst[size] = i
+        size += 1
+        print("Final list: - performance_lab.py:136", lst[:size])
+            
+# Test Cases for Problem 4
+add_n_items(6) # Should print resizing when exceeding initial capacity
+add_n_items(10) # Multiple resizes
 """
 Time and Space Analysis for problem 4:
 - When do resizes happen?
@@ -99,7 +159,18 @@ Time and Space Analysis for problem 4:
 
 def running_total(nums):
     # Your code here
-    pass
+    result = []
+    total = 0
+    
+    for num in nums:
+        total += num
+        result.append(total)
+        
+    return result
+    
+# Test Cases for Problem 5:
+print(running_total([1, 2, 3, 4])) # Output: [1, 3, 6, 10]
+print(running_total([5, 5, 5])) # Output: [5, 10, 15]
 
 """
 Time and Space Analysis for problem 5:
